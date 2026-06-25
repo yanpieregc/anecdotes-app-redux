@@ -49,10 +49,10 @@ export const createAnecdote = (content) => {
 }
 
 export const addVote = id => {
-    return {
-      type: 'NEW_VOTE',
-      payload: { id }
-    }
+  return {
+    type: 'NEW_VOTE',
+    payload: { id }
   }
+}
 
 export default anecdoteReducer
