@@ -1,19 +1,16 @@
 import { useDispatch } from 'react-redux'
-import { createAnecdote } from '../reducers/anecdoteReducer.js'
-import { setNotification, clearNotification } from '../reducers/notificationReducer.js'
+import { appendAnecdote } from '../reducers/anecdoteReducer.js'
+import { showNotification } from '../reducers/notificationReducer.js'
 
 const AnecdoteForm = () => {
   const dispatch = useDispatch()
 
-  const addAnecdote = (event) => {
+  const addAnecdote = async (event) => {
     event.preventDefault()
     const anecdote = event.target.anecdote.value
     event.target.anecdote.value = ''
-    dispatch(createAnecdote(anecdote))
-    dispatch(setNotification(`You created new anecdote '${anecdote}'`))
-    setTimeout(() => {
-      dispatch(clearNotification())
-    }, 5000)
+    dispatch(appendAnecdote(anecdote))
+    dispatch(showNotification(`You created new anecdote '${anecdote}'`, 5))
   }
 
   return (

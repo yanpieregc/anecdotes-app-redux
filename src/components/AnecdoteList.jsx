@@ -1,20 +1,23 @@
+import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { addVote } from '../reducers/anecdoteReducer.js'
-import { setNotification, clearNotification } from '../reducers/notificationReducer.js'
+import { updAnecdote, initializeAnecdote } from '../reducers/anecdoteReducer.js'
+import { showNotification } from '../reducers/notificationReducer.js'
 
 const AnecdoteList = () => {
   const dispatch = useDispatch()
+
+  useEffect(() => {
+    dispatch(initializeAnecdote())
+  }, [dispatch])
+
   const anecdotes = useSelector(state => {
     if(!state.filter) return state.anecdotes
     return state.anecdotes.filter(a => a.content.toLowerCase().includes(state.filter))
   })
 
-  const handle = (anecdote) => {
-    dispatch(addVote(anecdote.id))
-    dispatch(setNotification(`You voted '${anecdote.content}'`))
-    setTimeout(() => {
-      dispatch(clearNotification())
-    }, 5000)
+  const handle = async (anecdote) => {
+    dispatch(updAnecdote(anecdote))
+    dispatch(showNotification(`You voted '${anecdote.content}'`, 5))
   }
 
   return (
